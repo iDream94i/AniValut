@@ -55,17 +55,26 @@ function displayMyList() {
     const myAnime = JSON.parse(localStorage.getItem('myAnime')) || [];
     myListContainer.innerHTML = '';
     
+    if (myAnime.length === 0) {
+        myListContainer.innerHTML = '<p style="text-align:center; width:100%; color:#888; grid-column: 1/-1;">Ваш архив пуст. Используйте поиск в шапке, чтобы добавить аниме!</p>';
+        return;
+    }
+
     myAnime.forEach(anime => {
         const card = document.createElement('div');
-        card.className = 'anime-card';
+        card.className = 'anime-card-dynamic';
         card.innerHTML = `
             <img src="${anime.image}" alt="${anime.title}">
             <h4>${anime.title}</h4>
-            <button class="remove-btn" onclick="removeFromList(${anime.id})">Удалить</button>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="rec-btn" onclick="getRecommendations(${anime.id})">✨ Похожие</button>
+                <button class="remove-btn" onclick="removeFromList(${anime.id})">❌</button>
+            </div>
         `;
         myListContainer.appendChild(card);
     });
 }
+
 
 // Удаление из списка
 function removeFromList(id) {
@@ -79,3 +88,58 @@ searchButton.addEventListener('click', searchAnime);
 searchInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') searchAnime();
 });
+// Функция для получения рекомендаций
+async function getRecommendations(animeId) {
+    const modal = document.getElementById('recommendationModal');
+    const grid = document.getElementById('recommendationsGrid');
+    
+    grid.innerHTML = '<p style="text-align:center; width:100%; color:#888;">Ищем похожее...</p>';
+    modal.style.display = 'block';
+
+    try {
+        // Используем эндпоинт рекомендаций Jikan API
+        const response = await fetch(`https://api.jikan.moe/v4/anime/${animeId}/recommendations`);
+        const data = await response.json();
+        
+        renderRecommendations(data.data);
+    } catch (error) {
+        console.error('Ошибка рекомендаций:', error);
+        grid.innerHTML = '<p style="color:red;">Не удалось загрузить рекомендации.</p>';
+    }
+}
+
+// Отрисовка рекомендаций в модальном окне
+function renderRecommendations(recList) {
+    const grid = document.getElementById('recommendationsGrid');
+    grid.innerHTML = '';
+
+    if (recList.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; width:100%; color:#888;">К сожалению, похожих тайтлов не нашли.</p>';
+        return;
+    }
+
+    recList.forEach(item => {
+        const anime = item.entry; // В API рекомендации лежат в объекте entry
+        const card = document.createElement('div');
+        card.className = 'anime-card-dynamic';
+        card.innerHTML = `
+            <img src="${anime.images.jpg.image_url}" alt="">
+            <h4>${anime.title}</h4>
+            <button class="add-small-btn" onclick="addToMyList(${anime.mal_id}, '${anime.title.replace(/'/g, "\\'")}', '${anime.images.jpg.image_url}')">Добавить в архив</button>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Закрытие модального окна
+function closeModal() {
+    document.getElementById('recommendationModal').style.display = 'none';
+}
+
+// Закрытие окна при клике вне его области
+window.onclick = function(event) {
+    const modal = document.getElementById('recommendationModal');
+    if (event.target == modal) {
+        closeModal();
+    }
+}
