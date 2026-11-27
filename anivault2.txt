@@ -1,0 +1,999 @@
+                    vibe: true,
+                    youtubeId: 'ByXuk9QqQkk',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/6/79597l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/370/',
+                    defaultStatus: 'completed',
+                    defaultWatched: 1,
+                    defaultRating: 10,
+                    pitch: 'Девочка Тихиро попадает в загадочный мир духов и пытается спасти родителей.',
+                    notes: 'Классика Хаяо Миядзаки и студии Ghibli.'
+                },
+                {
+                    id: 'princess-mononoke',
+                    malQuery: 'Mononoke Hime',
+                    title: 'Принцесса Мононоке',
+                    altTitle: 'Princess Mononoke',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 1997,
+                    genre: 'Фэнтези, Приключения, Драма',
+                    score: 8.7,
+                    vibe: true,
+                    youtubeId: '4OiMOHRDs14',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/7/75919l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/441/',
+                    defaultStatus: 'completed',
+                    defaultWatched: 1,
+                    defaultRating: 10,
+                    pitch: 'Принц Аситака оказывается между миром людей и древними духами леса под защитой принцессы Сан.',
+                    notes: 'Эпическая история Хаяо Миядзаки о конфликте людей и духов леса.'
+                },
+                {
+                    id: 'howls-moving-castle',
+                    malQuery: 'Howl no Ugoku Shiro',
+                    title: 'Ходячий замок',
+                    altTitle: 'Howl\'s Moving Castle',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2004,
+                    genre: 'Фэнтези, Романтика, Приключения',
+                    score: 8.7,
+                    vibe: true,
+                    youtubeId: 'iwROgK94zcM',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/5/75810l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/49684/',
+                    defaultStatus: 'completed',
+                    defaultWatched: 1,
+                    defaultRating: 9,
+                    pitch: 'Заколдованная Софи находит приют в шагающем замке волшебника Хаула и огненного демона Кальцифера.',
+                    notes: 'Волшебный мир Хаяо Миядзаки, Хаул, Софи и Кальцифер.'
+                },
+                {
+                    id: 'kimi-no-na-wa',
+                    malQuery: 'Kimi no Na wa',
+                    title: 'Твоё имя',
+                    altTitle: 'Kimi no Na wa. / Your Name',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2016,
+                    genre: 'Романтика, Фантастика, Драма',
+                    score: 8.9,
+                    vibe: true,
+                    youtubeId: 'xU47nhruN-Q',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/5/87048l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/watch/G62P408K6/your-name',
+                    defaultStatus: 'completed',
+                    defaultWatched: 1,
+                    defaultRating: 10,
+                    pitch: 'Парень из Токио и девушка из горной провинции начинают меняться телами во сне сквозь пространство и время.',
+                    notes: 'Визуал Макото Синкая и саундтрек RADWIMPS.'
+                },
+                {
+                    id: 'tenki-no-ko',
+                    malQuery: 'Tenki no Ko',
+                    title: 'Дитя погоды',
+                    altTitle: 'Tenki no Ko / Weathering With You',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2019,
+                    genre: 'Романтика, Фэнтези, Повседневность',
+                    score: 8.3,
+                    vibe: true,
+                    youtubeId: 'Q6iK6DjV_iE',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1880/101146l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/1224067/',
+                    defaultStatus: 'completed',
+                    defaultWatched: 1,
+                    defaultRating: 9,
+                    pitch: 'В бесконечно дождливом Токио сбежавший школьник встречает девушку, способную разгонять тучи молитвой.',
+                    notes: 'Атмосферный дождливый Токио от Макото Синкая.'
+                },
+                {
+                    id: 'suzume',
+                    malQuery: 'Suzume no Tojimari',
+                    title: 'Судзумэ, закрывающая двери',
+                    altTitle: 'Suzume',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2022,
+                    genre: 'Приключения, Фэнтези',
+                    score: 8.3,
+                    vibe: true,
+                    youtubeId: '5pTcio2hZeE',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1598/128450l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/watch/G649P2386/suzume',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Дорожное путешествие по Японии от Макото Синкая о закрытии мистических дверей.',
+                    notes: 'Фильм Макото Синкая о путешествии по Японии и мистических дверях.'
+                },
+                {
+                    id: 'violet-evergarden',
+                    malQuery: 'Violet Evergarden',
+                    title: 'Вайолет Эвергарден',
+                    altTitle: 'Violet Evergarden',
+                    type: 'Сериал',
+                    total: 13,
+                    year: 2018,
+                    genre: 'Драма, Повседневность, Фэнтези',
+                    score: 8.7,
+                    vibe: true,
+                    youtubeId: 'BUfSen2rYQs',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1795/95088l.jpg',
+                    watchUrl: 'https://www.netflix.com/title/80182123',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Бывшая девушка-солдат пишет письма за других людей, открывая смысл человеческих чувств.',
+                    notes: 'Визуал Kyoto Animation и трогательная история.'
+                },
+                {
+                    id: 'mushishi',
+                    malQuery: 'Mushishi',
+                    title: 'Мастер муси',
+                    altTitle: 'Mushishi',
+                    type: 'Сериал',
+                    total: 26,
+                    year: 2005,
+                    genre: 'Фэнтези, Мистика, Повседневность',
+                    score: 8.7,
+                    vibe: true,
+                    youtubeId: '65i1104C2B0',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/2/73862l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/search?q=Mushishi',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Странствующий лекарь Гинко помогает людям, столкнувшимся с древними духами природы — муси.',
+                    notes: 'Медитативное созерцательное фэнтези.'
+                },
+                {
+                    id: 'to-your-eternity',
+                    malQuery: 'Fumetsu no Anata e',
+                    title: 'Для тебя, Бессмертный',
+                    altTitle: 'To Your Eternity',
+                    type: 'Сериал',
+                    total: 20,
+                    year: 2021,
+                    genre: 'Приключения, Драма, Сверхъестественное',
+                    score: 8.4,
+                    vibe: true,
+                    youtubeId: 'X4_1242-3y0',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1880/118484l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/GG5H5XMWV/to-your-eternity',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Бессмертное существо принимает облик тех, с кем сближается, познавая ценность человеческой жизни.',
+                    notes: 'Взгляд бессмертного существа на мир людей и время.'
+                },
+                {
+                    id: 'dungeon-meshi',
+                    malQuery: 'Dungeon Meshi',
+                    title: 'Подземелье вкусностей',
+                    altTitle: 'Delicious in Dungeon',
+                    type: 'Сериал',
+                    total: 24,
+                    year: 2024,
+                    genre: 'Фэнтези, Приключения, Комедия',
+                    score: 8.6,
+                    vibe: true,
+                    youtubeId: 'MUJ4uorYPoY',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1711/142478l.jpg',
+                    watchUrl: 'https://www.netflix.com/title/81564899',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Отряд искателей приключений спускается в глубины подземелья, исследуя экосистему данжа и готовя монстров.',
+                    notes: 'Проработанная фэнтези-партия героев и живое приключение.'
+                },
+                {
+                    id: 'maquia',
+                    malQuery: 'Sayonara no Asa ni Yakusoku no Hana wo Kazarou',
+                    title: 'Укрась прощальное утро цветами обещания',
+                    altTitle: 'Maquia: When the Promised Flower Blooms',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2018,
+                    genre: 'Драма, Фэнтези',
+                    score: 8.4,
+                    vibe: true,
+                    youtubeId: 'AEWvRqZQ0RU',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/11/89556l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/1046206/',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Девушка из бессмертного народа растит человеческого младенца на фоне быстротечного времени.',
+                    notes: 'История о бессмертии, памяти и материнской любви.'
+                },
+                {
+                    id: 'boy-and-the-beast',
+                    malQuery: 'Bakemono no Ko',
+                    title: 'Ученик чудовища',
+                    altTitle: 'The Boy and the Beast',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2015,
+                    genre: 'Фэнтези, Приключения, Экшен',
+                    score: 8.2,
+                    vibe: true,
+                    youtubeId: 'uifJLjgJMmE',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/11/73540l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/885658/',
+                    defaultStatus: 'planned',
+                    defaultWatched: 0,
+                    defaultRating: 0,
+                    pitch: 'Мальчик попадает в мир зверолюдей и становится учеником угрюмого мастера боевых искусств.',
+                    notes: 'Приключение Мамору Хосоды о взрослении и семье.'
+                },
+                {
+                    id: 'summer-wars',
+                    malQuery: 'Summer Wars',
+                    title: 'Летние войны',
+                    altTitle: 'Summer Wars',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2009,
+                    genre: 'Фантастика, Комедия, Приключения',
+                    score: 8.0,
+                    vibe: true,
+                    youtubeId: 'Isb7Q4j-0-c',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/13/15165l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/462515/',
+                    pitch: 'Юный математик вместе с большой японской семьёй спасает виртуальный мир OZ от цифрового сбоя.'
+                },
+                {
+                    id: 'girl-who-leapt-through-time',
+                    malQuery: 'Toki wo Kakeru Shoujo',
+                    title: 'Девочка, покорившая время',
+                    altTitle: 'The Girl Who Leapt Through Time',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2006,
+                    genre: 'Романтика, Фантастика, Драма',
+                    score: 8.1,
+                    vibe: true,
+                    youtubeId: 'eWn9-9v_49Y',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1/2432l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/260162/',
+                    pitch: 'Старшеклассница получает способность прыгать во времени и осознаёт цену каждого выбора.'
+                },
+                {
+                    id: 'wolf-children',
+                    malQuery: 'Ookami Kodomo no Ame to Yuki',
+                    title: 'Волчьи дети Амэ и Юки',
+                    altTitle: 'Wolf Children',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2012,
+                    genre: 'Фэнтези, Повседневность, Драма',
+                    score: 8.6,
+                    vibe: true,
+                    youtubeId: 'ed1xwAtF728',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/9/35721l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/657424/',
+                    pitch: 'Мать растит двоих детей-оборотней в тихой деревне, помогая каждому выбрать свой путь.'
+                },
+                {
+                    id: 'penguin-highway',
+                    malQuery: 'Penguin Highway',
+                    title: 'Тайна дома пингвинов',
+                    altTitle: 'Penguin Highway',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2018,
+                    genre: 'Фэнтези, Фантастика, Приключения',
+                    score: 7.6,
+                    vibe: true,
+                    youtubeId: 'f4B1C6P0f_A',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1039/93535l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/1115471/',
+                    pitch: 'Любознательный школьник расследует загадочное появление пингвинов в тихом городке.'
+                },
+                {
+                    id: 'whisker-away',
+                    malQuery: 'Nakitai Watashi wa Neko wo Kaburu',
+                    title: 'Сквозь слёзы я притворяюсь кошкой',
+                    altTitle: 'A Whisker Away',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2020,
+                    genre: 'Романтика, Фэнтези, Драма',
+                    score: 7.4,
+                    vibe: true,
+                    youtubeId: 'aXc9DVfLTug',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1777/106459l.jpg',
+                    watchUrl: 'https://www.netflix.com/title/81281872',
+                    pitch: 'С помощью волшебной маски девушка превращается в кошку, чтобы быть ближе к однокласснику.'
+                },
+                {
+                    id: 'kino-no-tabi',
+                    malQuery: 'Kino no Tabi: The Beautiful World',
+                    title: 'Путешествие Кино',
+                    altTitle: 'Kino\'s Journey',
+                    type: 'Сериал',
+                    total: 13,
+                    year: 2003,
+                    genre: 'Приключения, Драма, Фэнтези',
+                    score: 8.3,
+                    vibe: true,
+                    youtubeId: 'H_1uG3z7E1Q',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1763/95397l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/search?q=Kino%27s+Journey',
+                    pitch: 'Путешественница Кино и говорящий мотоцикл Гермес проводят в каждой стране ровно три дня.'
+                },
+                {
+                    id: 'houseki-no-kuni',
+                    malQuery: 'Houseki no Kuni',
+                    title: 'Страна самоцветов',
+                    altTitle: 'Land of the Lustrous',
+                    type: 'Сериал',
+                    total: 12,
+                    year: 2017,
+                    genre: 'Экшен, Драма, Фэнтези, Мистика',
+                    score: 8.4,
+                    vibe: true,
+                    youtubeId: 'At3zM0P7_C0',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/3/88293l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/search?q=Land+of+the+Lustrous',
+                    pitch: 'Бессмертные существа-самоцветы защищают свой мир от лунян, а Фосфофиллит ищет своё призвание.'
+                },
+                {
+                    id: 'totoro',
+                    malQuery: 'Tonari no Totoro',
+                    title: 'Мой сосед Тоторо',
+                    altTitle: 'My Neighbor Totoro',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 1988,
+                    genre: 'Приключения, Повседневность, Фэнтези',
+                    score: 8.3,
+                    vibe: true,
+                    youtubeId: '92a7Hj0ijLs',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/4/75923l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/8221/',
+                    pitch: 'Две сестры переезжают за город и знакомятся с добрым лесным духом Тоторо.'
+                },
+                {
+                    id: 'a-silent-voice',
+                    malQuery: 'Koe no Katachi',
+                    title: 'Форма голоса',
+                    altTitle: 'A Silent Voice',
+                    type: 'Полнометражка',
+                    total: 1,
+                    year: 2016,
+                    genre: 'Драма, Повседневность',
+                    score: 8.9,
+                    vibe: true,
+                    youtubeId: 'nfK6UgLra7g',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1122/96435l.jpg',
+                    watchUrl: 'https://www.kinopoisk.ru/film/962472/',
+                    pitch: 'История о взрослении, искреннем раскаянии и попытке найти общий язык с одноклассницей.'
+                },
+                {
+                    id: 'made-in-abyss',
+                    malQuery: 'Made in Abyss',
+                    title: 'Созданный в Бездне',
+                    altTitle: 'Made in Abyss',
+                    type: 'Сериал',
+                    total: 13,
+                    year: 2017,
+                    genre: 'Приключения, Драма, Фэнтези, Мистика',
+                    score: 8.6,
+                    vibe: true,
+                    youtubeId: 'AQbaZeby2Zc',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/6/86733l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/search?q=Made+in+Abyss',
+                    pitch: 'Девочка Рико и мальчик-робот Рег спускаются в загадочную гигантскую Бездну в поисках её матери.'
+                },
+                {
+                    id: 'apothecary-diaries',
+                    malQuery: 'Kusuriya no Hitorigoto',
+                    title: 'Монолог фармацевта',
+                    altTitle: 'The Apothecary Diaries',
+                    type: 'Сериал',
+                    total: 24,
+                    year: 2023,
+                    genre: 'Драма, Мистика',
+                    score: 8.9,
+                    vibe: false,
+                    youtubeId: 'EQ-DKvLQlyQ',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1708/138033l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries',
+                    pitch: 'Травница Маомао расследует загадочные отравления и интриги при императорском дворе.'
+                },
+                {
+                    id: 'fullmetal-alchemist-brotherhood',
+                    malQuery: 'Fullmetal Alchemist: Brotherhood',
+                    title: 'Стальной алхимик: Братство',
+                    altTitle: 'Fullmetal Alchemist: Brotherhood',
+                    type: 'Сериал',
+                    total: 64,
+                    year: 2009,
+                    genre: 'Экшен, Приключения, Драма, Фэнтези',
+                    score: 9.1,
+                    vibe: false,
+                    youtubeId: '--IcmZkvL0Q',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1208/94745l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/GRGGPG93R/fullmetal-alchemist-brotherhood',
+                    pitch: 'Два брата-алхимика ищут философский камень, чтобы вернуть свои тела после запретного ритуала.'
+                },
+                {
+                    id: 'steins-gate',
+                    malQuery: 'Steins;Gate',
+                    title: 'Врата Штейна',
+                    altTitle: 'Steins;Gate',
+                    type: 'Сериал',
+                    total: 24,
+                    year: 2011,
+                    genre: 'Фантастика, Триллер, Драма',
+                    score: 9.1,
+                    vibe: false,
+                    youtubeId: 'uMYhjVwp0Fk',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1935/127974l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/GYWE7W5GY/steinsgate',
+                    pitch: 'Компания друзей случайно изобретает способ отправлять сообщения в прошлое и меняет линии времени.'
+                },
+                {
+                    id: 'attack-on-titan',
+                    malQuery: 'Shingeki no Kyojin',
+                    title: 'Атака титанов',
+                    altTitle: 'Attack on Titan',
+                    type: 'Сериал',
+                    total: 25,
+                    year: 2013,
+                    genre: 'Экшен, Драма, Триллер',
+                    score: 8.5,
+                    vibe: false,
+                    youtubeId: 'MGRm4IzK1SQ',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/10/47347l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/GR751KNZY/attack-on-titan',
+                    pitch: 'Человечество сражается за выживание за гигантскими стенами против загадочных титанов.'
+                },
+                {
+                    id: 'vinland-saga',
+                    malQuery: 'Vinland Saga',
+                    title: 'Сага о Винланде',
+                    altTitle: 'Vinland Saga',
+                    type: 'Сериал',
+                    total: 24,
+                    year: 2019,
+                    genre: 'Экшен, Приключения, Драма',
+                    score: 8.8,
+                    vibe: false,
+                    youtubeId: 'f8JrZ7Q_p-8',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1500/103005l.jpg',
+                    watchUrl: 'https://www.crunchyroll.com/series/GEXH3WKK0/vinland-saga',
+                    pitch: 'История юного викинга Торфинна, прошедшего путь от жажды мести к поиску мирной земли.'
+                },
+                {
+                    id: 'cyberpunk-edgerunners',
+                    malQuery: 'Cyberpunk: Edgerunners',
+                    title: 'Киберпанк: Бегущие по краю',
+                    altTitle: 'Cyberpunk: Edgerunners',
+                    type: 'Сериал',
+                    total: 10,
+                    year: 2022,
+                    genre: 'Экшен, Фантастика, Драма',
+                    score: 8.6,
+                    vibe: false,
+                    youtubeId: 'JtqIas3bYhg',
+                    posterUrl: 'https://cdn.myanimelist.net/images/anime/1818/126435l.jpg',
+                    watchUrl: 'https://www.netflix.com/title/81054853',
+                    pitch: 'Уличный парень из Найт-Сити ставит боевые импланты и становится наёмником-эджраннером.'
+                }
+            ];
+
+            // Owner 'svyatoy' 14-title collection
+            const OWNER_DEFAULT_DATA = BUILTIN_CATALOG.slice(0, 14).map(item => ({
+                id: item.id,
+                malQuery: item.malQuery,
+                title: item.title,
+                type: item.type,
+                status: item.defaultStatus || 'planned',
+                watched: item.defaultWatched || 0,
+                total: item.total,
+                year: item.year,
+                genre: item.genre,
+                rating: item.defaultRating || 0,
+                posterUrl: item.posterUrl,
+                watchUrl: item.watchUrl,
+                notes: item.notes || ''
+            }));
+
+            const LOGO_VARIANTS = [
+                {
+                    name: 'Врата Тории и звезда',
+                    svg: `<svg viewBox="0 0 32 32" fill="none" class="w-full h-full drop-shadow-[0_0_6px_rgba(6,182,212,0.55)]">
+                        <defs>
+                            <linearGradient id="avGradTorii" x1="3" y1="4" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#C4B5FD"/>
+                                <stop offset="48%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M4.5 9.5C9.5 11.2 22.5 11.2 27.5 9.5" stroke="url(#avGradTorii)" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M6.5 14H25.5" stroke="url(#avGradTorii)" stroke-width="1.9" stroke-linecap="round"/>
+                        <path d="M10.5 10.8V26.5M21.5 10.8V26.5" stroke="url(#avGradTorii)" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M16 10.6V14" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M16 16.5L17.1 19.4L20 20.5L17.1 21.6L16 24.5L14.9 21.6L12 20.5L14.9 19.4L16 16.5Z" fill="#67E8F9"/>
+                    </svg>`
+                },
+                {
+                    name: 'Маска Кицунэ',
+                    svg: `<svg viewBox="0 0 32 32" fill="none" class="w-full h-full drop-shadow-[0_0_6px_rgba(139,92,246,0.65)]">
+                        <defs>
+                            <linearGradient id="avGradKitsune" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#DDD6FE"/>
+                                <stop offset="50%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M7.5 12.5L6.5 4.5L13 9.5L16 8.8L19 9.5L25.5 4.5L24.5 12.5L27 17.5L16 27.5L5 17.5L7.5 12.5Z" stroke="url(#avGradKitsune)" stroke-width="2" stroke-linejoin="round" fill="rgba(139,92,246,0.14)"/>
+                        <path d="M10.5 16.5L13.5 18M21.5 16.5L18.5 18" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 11.5L17.2 13.8L16 15.2L14.8 13.8L16 11.5Z" fill="#67E8F9"/>
+                        <path d="M9 20.5L12.2 21.8M23 20.5L19.8 21.8" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>`
+                },
+                {
+                    name: 'Магический кристалл',
+                    svg: `<svg viewBox="0 0 32 32" fill="none" class="w-full h-full drop-shadow-[0_0_6px_rgba(6,182,212,0.6)]">
+                        <defs>
+                            <linearGradient id="avGradCrystal" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E0F2FE"/>
+                                <stop offset="45%" stop-color="#06B6D4"/>
+                                <stop offset="100%" stop-color="#8B5CF6"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="16,3.5 24.5,11.5 21.5,24.5 16,28.5 10.5,24.5 7.5,11.5" stroke="url(#avGradCrystal)" stroke-width="2" stroke-linejoin="round" fill="rgba(6,182,212,0.14)"/>
+                        <polyline points="7.5,11.5 16,14.5 24.5,11.5" stroke="#A78BFA" stroke-width="1.5" stroke-linejoin="round"/>
+                        <line x1="16" y1="3.5" x2="16" y2="28.5" stroke="url(#avGradCrystal)" stroke-width="1.4"/>
+                        <circle cx="16" cy="14.5" r="2.2" fill="#E0F2FE"/>
+                        <path d="M25.5 5.5L26.2 7.3L28 8L26.2 8.7L25.5 10.5L24.8 8.7L23 8L24.8 7.3L25.5 5.5Z" fill="#67E8F9"/>
+                    </svg>`
+                }
+            ];
+
+            const STATUS_MAP = {
+                watching: {
+                    label: '▶ Смотрю',
+                    badge: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/40',
+                    bar: 'from-indigo-500 to-cyan-500'
+                },
+                completed: {
+                    label: '✓ Просмотрено',
+                    badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+                    bar: 'from-emerald-400 to-teal-500'
+                },
+                planned: {
+                    label: '★ В планах',
+                    badge: 'bg-purple-500/20 text-purple-200 border-purple-400/40',
+                    bar: 'from-purple-500 to-pink-500'
+                },
+                dropped: {
+                    label: '✕ Брошено',
+                    badge: 'bg-rose-500/20 text-rose-200 border-rose-400/40',
+                    bar: 'from-rose-500 to-orange-500'
+                }
+            };
+
+            const GENRE_TRANSLATIONS = {
+                'Action': 'Экшен',
+                'Adventure': 'Приключения',
+                'Comedy': 'Комедия',
+                'Drama': 'Драма',
+                'Fantasy': 'Фэнтези',
+                'Mystery': 'Мистика',
+                'Romance': 'Романтика',
+                'Sci-Fi': 'Фантастика',
+                'Slice of Life': 'Повседневность',
+                'Supernatural': 'Сверхъестественное',
+                'Suspense': 'Триллер',
+                'Award Winning': 'Шедевр',
+                'Horror': 'Ужасы',
+                'Mecha': 'Меха'
+            };
+
+            let animeList = [];
+            let swipedDismissed = [];
+            let swipeUndoStack = [];
+            let extraDiscoverItems = [];
+            let currentMainTab = 'collection';
+            let discoverFilter = 'all';
+            let activeTrailerItem = null;
+            let currentFilter = 'all';
+            let currentViewMode = 'grid';
+            let deleteTargetId = null;
+            let activeWatchItemId = null;
+            let liveApiResults = [];
+            let liveSearchTimer = null;
+            let jikanPage = 1;
+            let currentLogoIndex = 0;
+            let currentUser = null;
+            let authFormMode = 'login';
+            let toastTimer = null;
+            let trailerFallbackVisible = false;
+            const resolvedTrailerCache = {};
+
+            function normalizeKey(str) {
+                return String(str || '').toLowerCase().replace(/[^a-zа-яё0-9]/gi, '');
+            }
+
+            function escapeHTML(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function showToast(msg) {
+                try {
+                    const toast = document.getElementById('toast');
+                    const msgEl = document.getElementById('toastMessage');
+                    if (!toast || !msgEl) return;
+                    msgEl.textContent = msg;
+                    toast.classList.remove('translate-y-24', 'opacity-0');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => {
+                        toast.classList.add('translate-y-24', 'opacity-0');
+                    }, 2600);
+                } catch (e) {}
+            }
+
+            function showModal(id) {
+                try {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } catch (e) {}
+            }
+
+            function hideModal(id) {
+                try {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                } catch (e) {}
+            }
+
+            function isOwnerProfile(userObj) {
+                if (!userObj) return false;
+                const u = String(userObj.username || '').trim().toLowerCase();
+                const e = String(userObj.email || '').trim().toLowerCase();
+                const d = String(userObj.displayName || '').trim().toLowerCase();
+                return u === OWNER_LOGIN || e.startsWith(OWNER_LOGIN + '@') || d === OWNER_LOGIN;
+            }
+
+            function getActiveStorageKeys() {
+                if (!currentUser || !currentUser.uid) {
+                    return {
+                        dbKey: GUEST_STORAGE_KEY,
+                        swipedKey: GUEST_SWIPED_KEY,
+                        logoKey: GUEST_LOGO_KEY
+                    };
+                }
+                const safeUid = String(currentUser.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+                return {
+                    dbKey: `anivault_db_user_${safeUid}`,
+                    swipedKey: `anivault_swiped_user_${safeUid}`,
+                    logoKey: `anivault_logo_user_${safeUid}`
+                };
+            }
+
+            function persist() {
+                const { dbKey } = getActiveStorageKeys();
+                try {
+                    localStorage.setItem(dbKey, JSON.stringify(animeList));
+                } catch (e) {}
+            }
+
+            function persistSwiped() {
+                const { swipedKey } = getActiveStorageKeys();
+                try {
+                    localStorage.setItem(swipedKey, JSON.stringify(swipedDismissed));
+                } catch (e) {}
+            }
+
+            function renderBrandLogo(notify) {
+                const iconEl = document.getElementById('brandLogoIcon');
+                const variant = LOGO_VARIANTS[currentLogoIndex] || LOGO_VARIANTS[0];
+                if (iconEl) {
+                    iconEl.innerHTML = variant.svg;
+                }
+                if (notify) {
+                    showToast(`Логотип: ${variant.name}`);
+                }
+            }
+
+            function cycleBrandLogo() {
+                currentLogoIndex = (currentLogoIndex + 1) % LOGO_VARIANTS.length;
+                renderBrandLogo(true);
+                const { logoKey } = getActiveStorageKeys();
+                try {
+                    localStorage.setItem(logoKey, String(currentLogoIndex));
+                } catch (e) {}
+            }
+
+            function findCatalogPosterForTitle(title) {
+                const norm = normalizeKey(title);
+                if (!norm) return '';
+                const match = BUILTIN_CATALOG.find(item => {
+                    const n1 = normalizeKey(item.title);
+                    const n2 = normalizeKey(item.altTitle);
+                    const n3 = normalizeKey(item.malQuery);
+                    return (n1 && (n1.includes(norm) || norm.includes(n1))) ||
+                        (n2 && (n2.includes(norm) || norm.includes(n2))) ||
+                        (n3 && (n3.includes(norm) || norm.includes(n3)));
+                });
+                return match ? (match.posterUrl || '') : '';
+            }
+
+            function buildIllustratedFallbackHTML(item, isHiddenOverlay) {
+                const title = (item && item.title) ? String(item.title) : 'Anime';
+                let hash = 0;
+                for (let i = 0; i < title.length; i++) {
+                    hash = (hash * 31 + title.charCodeAt(i)) % 360;
+                }
+                const hue1 = hash;
+                const hue2 = (hash + 52) % 360;
+                const initial = title.trim().charAt(0).toUpperCase() || 'A';
+
+                return `
+                <div class="${isHiddenOverlay ? 'hidden' : 'flex'} w-full h-full flex-col items-center justify-center p-2 text-center select-none"
+                     style="background: linear-gradient(145deg, hsla(${hue1}, 65%, 18%, 0.95) 0%, #0b0914 55%, hsla(${hue2}, 70%, 20%, 0.95) 100%);">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sm font-extrabold text-white/90 mb-1.5 shadow-inner">
+                        ${escapeHTML(initial)}
+                    </div>
+                    <div class="text-[10px] font-bold text-white/80 line-clamp-2 leading-tight px-1">
+                        ${escapeHTML(title)}
+                    </div>
+                </div>`;
+            }
+
+            function loadGuestStorage() {
+                animeList = [];
+                swipedDismissed = [];
+                try {
+                    const rawDb = localStorage.getItem(GUEST_STORAGE_KEY);
+                    if (rawDb) {
+                        const parsed = JSON.parse(rawDb);
+                        if (Array.isArray(parsed)) animeList = parsed;
+                    }
+                } catch (e) {
+                    animeList = [];
+                }
+                try {
+                    const rawSwiped = localStorage.getItem(GUEST_SWIPED_KEY);
+                    if (rawSwiped) {
+                        const parsedSwiped = JSON.parse(rawSwiped);
+                        if (Array.isArray(parsedSwiped)) swipedDismissed = parsedSwiped;
+                    }
+                } catch (e) {
+                    swipedDismissed = [];
+                }
+                try {
+                    const savedLogo = Number(localStorage.getItem(GUEST_LOGO_KEY));
+                    currentLogoIndex = (!Number.isNaN(savedLogo) && savedLogo >= 0 && savedLogo < LOGO_VARIANTS.length) ? savedLogo : 0;
+                } catch (e) {
+                    currentLogoIndex = 0;
+                }
+                renderBrandLogo(false);
+            }
+
+            function collectOwnerItems() {
+                const mergedMap = new Map();
+                OWNER_DEFAULT_DATA.forEach(item => {
+                    mergedMap.set(normalizeKey(item.title), { ...item });
+                });
+
+            // --- TRAILER MODAL (With Jikan API live embed_url lookup & Error 153 fallback) ---
+            function buildStandardYoutubeEmbedUrl(videoId) {
+                return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+            }
+
+            function normalizeJikanEmbedUrl(rawUrl, fallbackId) {
+                if (!rawUrl && !fallbackId) return '';
+                let id = fallbackId || '';
+                if (rawUrl) {
+                    const match = String(rawUrl).match(/\/embed\/([a-zA-Z0-9_-]{6,})/);
+                    if (match && match[1]) id = match[1];
+                }
+                return id ? buildStandardYoutubeEmbedUrl(id) : '';
+            }
+
+            function setTrailerFallbackMode(showFallback) {
+                trailerFallbackVisible = Boolean(showFallback);
+                const overlay = document.getElementById('trailerFallbackOverlay');
+                const iframe = document.getElementById('trailerIframe');
+                const toggleBtn = document.getElementById('toggleTrailerFallbackBtn');
+
+                if (overlay) overlay.classList.toggle('hidden', !trailerFallbackVisible);
+                if (iframe) iframe.classList.toggle('opacity-0', trailerFallbackVisible);
+                if (toggleBtn) {
+                    toggleBtn.textContent = trailerFallbackVisible
+                        ? 'Вернуть видеоплеер'
+                        : 'Видео не грузится (Ошибка 153)? Показать постер';
+                }
+            }
+
+            async function fetchLiveTrailerEmbed(item, requestToken) {
+                const statusEl = document.getElementById('trailerApiStatusText');
+                const cacheKey = normalizeKey(item.malQuery || item.title);
+                if (resolvedTrailerCache[cacheKey]) {
+                    return resolvedTrailerCache[cacheKey];
+                }
+
+                if (statusEl) statusEl.textContent = 'Проверяем актуальный трейлер в Jikan API...';
+
+                try {
+                    const malNumericId = String(item.id || '').startsWith('mal-')
+                        ? String(item.id).replace('mal-', '')
+                        : '';
+                    const endpoint = malNumericId && /^\d+$/.test(malNumericId)
+                        ? `https://api.jikan.moe/v4/anime/${malNumericId}`
+                        : `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(item.malQuery || item.title)}&limit=1`;
+
+                    const res = await fetch(endpoint);
+                    if (!res.ok) throw new Error('Jikan trailer lookup failed');
+                    const json = await res.json();
+                    const animeData = Array.isArray(json && json.data) ? json.data[0] : (json && json.data);
+
+                    if (animeData && animeData.trailer) {
+                        const ytId = animeData.trailer.youtube_id || '';
+                        const embedUrl = normalizeJikanEmbedUrl(animeData.trailer.embed_url, ytId);
+                        const watchUrl = animeData.trailer.url || (ytId ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}` : '');
+                        const result = { ytId, embedUrl, watchUrl };
+                        resolvedTrailerCache[cacheKey] = result;
+
+                        if (activeTrailerItem && activeTrailerItem._requestToken === requestToken) {
+                            if (watchUrl) {
+                                const link1 = document.getElementById('trailerYoutubeFallbackLink');
+                                const link2 = document.getElementById('trailerOverlayYoutubeBtn');
+                                if (link1) link1.href = watchUrl;
+                                if (link2) link2.href = watchUrl;
+                            }
+                            if (embedUrl) {
+                                const iframe = document.getElementById('trailerIframe');
+                                if (iframe && iframe.src !== embedUrl) {
+                                    iframe.src = embedUrl;
+                                }
+                                if (statusEl) statusEl.textContent = 'Трейлер синхронизирован с MyAnimeList';
+                            } else if (statusEl) {
+                                statusEl.textContent = 'Официальный трейлер';
+                            }
+                        }
+                        return result;
+                    }
+                } catch (err) {
+                    if (statusEl && activeTrailerItem && activeTrailerItem._requestToken === requestToken) {
+                        statusEl.textContent = 'Официальный трейлер (локальный ID)';
+                    }
+                }
+                return null;
+            }
+
+            function openTrailerForItem(item) {
+                const requestToken = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+                activeTrailerItem = { ...item, _requestToken: requestToken };
+
+                document.getElementById('trailerModalTitle').textContent = item.title;
+                document.getElementById('trailerModalMeta').textContent = `${item.type || 'Сериал'} • ${item.total} эп.${item.year ? ` • ${item.year}` : ''}`;
+                document.getElementById('trailerModalDesc').textContent = item.pitch || item.notes || '';
+
+                const bgImg = document.getElementById('trailerFallbackBgImg');
+                if (bgImg) {
+                    bgImg.src = item.posterUrl || '';
+                    bgImg.classList.toggle('hidden', !item.posterUrl);
+                }
+
+                const ytSearchUrl = item.youtubeId
+                    ? `https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}`
+                    : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' trailer')}`;
+
+                const fallbackLink = document.getElementById('trailerYoutubeFallbackLink');
+                const overlayBtn = document.getElementById('trailerOverlayYoutubeBtn');
+                if (fallbackLink) fallbackLink.href = ytSearchUrl;
+                if (overlayBtn) overlayBtn.href = ytSearchUrl;
+
+                setTrailerFallbackMode(false);
+
+                const iframe = document.getElementById('trailerIframe');
+                if (iframe) {
+                    if (item.embedUrl) {
+                        iframe.src = normalizeJikanEmbedUrl(item.embedUrl, item.youtubeId);
+                    } else if (item.youtubeId) {
+                        iframe.src = buildStandardYoutubeEmbedUrl(item.youtubeId);
+                    } else {
+                        iframe.src = '';
+                        setTrailerFallbackMode(true);
+                    }
+                }
+
+                showModal('trailerModal');
+
+                if (!item.embedUrl) {
+                    fetchLiveTrailerEmbed(item, requestToken);
+                }
+            }
+
+            function closeTrailerModal() {
+                const iframe = document.getElementById('trailerIframe');
+                if (iframe) iframe.src = '';
+                setTrailerFallbackMode(false);
+                activeTrailerItem = null;
+                hideModal('trailerModal');
+            }
+
+            // Listen to YouTube IFrame API postMessage errors (100, 101, 150, 153)
+            window.addEventListener('message', (event) => {
+                try {
+                    if (!activeTrailerItem) return;
+                    const origin = String(event.origin || '');
+                    if (!origin.includes('youtube.com') && !origin.includes('youtube-nocookie.com')) return;
+                    const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+                    if (payload && payload.event === 'onError') {
+                        const code = Number(payload.info);
+                        if ([100, 101, 150, 153].includes(code)) {
+                            setTrailerFallbackMode(true);
+                        }
+                    }
+                } catch (e) {}
+            });
+
+                const discoveredKeys = new Set(LEGACY_KEYS);
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (
+                            k &&
+                            k !== GUEST_STORAGE_KEY &&
+                            k !== GUEST_SWIPED_KEY &&
+                            k !== GUEST_LOGO_KEY &&
+                            k !== LOCAL_ACCOUNTS_KEY &&
+                            k !== LOCAL_SESSION_KEY &&
+                            (k.toLowerCase().includes('anivault') || k.toLowerCase().includes('anime'))
+                        ) {
+                            discoveredKeys.add(k);
+                        }
+                    }
+                } catch (e) {}
+
+                discoveredKeys.forEach(key => {
+                    let raw = null;
+                    try { raw = localStorage.getItem(key); } catch (e) {}
+                    if (!raw) return;
+                    try {
+                        const parsed = JSON.parse(raw);
+                        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.items) ? parsed.items : null);
+                        if (items && items.length > 0) {
+                            items.forEach(rawItem => {
+                                if (!rawItem || !rawItem.title) return;
+                                const normTitle = normalizeKey(rawItem.title);
+                                const existing = mergedMap.get(normTitle);
+                                const catalogPoster = findCatalogPosterForTitle(rawItem.title);
+                                const normalizedItem = {
+                                    id: rawItem.id || 'anime-' + Math.random().toString(36).slice(2, 9),
+                                    malQuery: rawItem.malQuery || '',
+                                    title: String(rawItem.title).trim(),
+                                    type: rawItem.type || 'Сериал',
+                                    status: rawItem.status === 'plan' ? 'planned' : (rawItem.status || 'planned'),
+                                    watched: Number(rawItem.watched) || 0,
+                                    total: Math.max(1, Number(rawItem.total) || 1),
+                                    year: rawItem.year ? Number(rawItem.year) : null,
+                                    genre: rawItem.genre || '',
+                                    rating: Number(rawItem.rating) || 0,
+                                    posterUrl: rawItem.posterUrl || catalogPoster || '',
+                                    watchUrl: rawItem.watchUrl || '',
+                                    notes: rawItem.notes || ''
+                                };
+
+                                if (!existing) {
+                                    mergedMap.set(normTitle, normalizedItem);
+                                } else {
+                                    mergedMap.set(normTitle, {
+                                        ...existing,

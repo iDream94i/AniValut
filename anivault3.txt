@@ -1,0 +1,999 @@
+                                        ...normalizedItem,
+                                        watched: Math.max(existing.watched, normalizedItem.watched),
+                                        rating: Math.max(existing.rating, normalizedItem.rating),
+                                        posterUrl: normalizedItem.posterUrl || existing.posterUrl || catalogPoster,
+                                        watchUrl: normalizedItem.watchUrl || existing.watchUrl,
+                                        notes: normalizedItem.notes.length >= existing.notes.length ? normalizedItem.notes : existing.notes
+                                    });
+                                }
+                            });
+                        }
+                    } catch (e) {}
+                });
+
+                return Array.from(mergedMap.values());
+            }
+
+            function loadUserState(userObj) {
+                const { dbKey, swipedKey, logoKey } = getActiveStorageKeys();
+                const isOwner = isOwnerProfile(userObj);
+
+                try {
+                    const savedLogo = Number(localStorage.getItem(logoKey));
+                    currentLogoIndex = (!Number.isNaN(savedLogo) && savedLogo >= 0 && savedLogo < LOGO_VARIANTS.length) ? savedLogo : 0;
+                } catch (e) {
+                    currentLogoIndex = 0;
+                }
+                renderBrandLogo(false);
+
+                try {
+                    const rawSwiped = localStorage.getItem(swipedKey);
+                    swipedDismissed = rawSwiped ? JSON.parse(rawSwiped) : [];
+                } catch (e) {
+                    swipedDismissed = [];
+                }
+
+                let existingUserItems = null;
+                try {
+                    const rawDb = localStorage.getItem(dbKey);
+                    if (rawDb) {
+                        const parsed = JSON.parse(rawDb);
+                        if (Array.isArray(parsed)) {
+                            existingUserItems = parsed;
+                        }
+                    }
+                } catch (e) {}
+
+                if (isOwner) {
+                    const ownerSeed = collectOwnerItems();
+                    const mergedMap = new Map(ownerSeed.map(item => [normalizeKey(item.title), item]));
+                    if (Array.isArray(existingUserItems)) {
+                        existingUserItems.forEach(item => {
+                            if (item && item.title) {
+                                mergedMap.set(normalizeKey(item.title), item);
+                            }
+                        });
+                    }
+                    animeList = Array.from(mergedMap.values());
+                } else {
+                    animeList = Array.isArray(existingUserItems) ? existingUserItems : [];
+                }
+
+                try {
+                    localStorage.setItem(dbKey, JSON.stringify(animeList));
+                } catch (e) {}
+            }
+
+            function restoreDefaultSeed(notify) {
+                if (!isOwnerProfile(currentUser)) {
+                    showToast('Войдите в аккаунт svyatoy для восстановления');
+                    return;
+                }
+                const existingMap = new Map(animeList.map(item => [normalizeKey(item.title), item]));
+                let addedCount = 0;
+
+                OWNER_DEFAULT_DATA.forEach(seed => {
+                    const normSeed = normalizeKey(seed.title);
+                    if (!existingMap.has(normSeed)) {
+                        animeList.push({ ...seed });
+                        addedCount++;
+                    } else {
+                        const existing = existingMap.get(normSeed);
+                        if (!existing.posterUrl && seed.posterUrl) {
+                            existing.posterUrl = seed.posterUrl;
+                        }
+                    }
+                });
+
+                persist();
+                refreshUI();
+                if (notify) {
+                    showToast(addedCount > 0 ? `Восстановлено тайтлов: ${addedCount}` : 'Базовый список svyatoy актуален');
+                }
+            }
+
+            function renderStats() {
+                const totalTitles = animeList.length;
+                const completedCount = animeList.filter(a => a.status === 'completed').length;
+                const watchingCount = animeList.filter(a => a.status === 'watching').length;
+                const plannedCount = animeList.filter(a => a.status === 'planned').length;
+                const droppedCount = animeList.filter(a => a.status === 'dropped').length;
+                const totalEpisodes = animeList.reduce((acc, a) => acc + (Number(a.watched) || 0), 0);
+                const ratedItems = animeList.filter(a => a.rating > 0);
+                const avgRating = ratedItems.length
+                    ? (ratedItems.reduce((acc, a) => acc + a.rating, 0) / ratedItems.length).toFixed(1)
+                    : '—';
+
+                const elAll = document.getElementById('count-all');
+                const elWatch = document.getElementById('count-watching');
+                const elComp = document.getElementById('count-completed');
+                const elPlan = document.getElementById('count-planned');
+                const elDrop = document.getElementById('count-dropped');
+
+                if (elAll) elAll.textContent = totalTitles;
+                if (elWatch) elWatch.textContent = watchingCount;
+                if (elComp) elComp.textContent = completedCount;
+                if (elPlan) elPlan.textContent = plannedCount;
+                if (elDrop) elDrop.textContent = droppedCount;
+
+                const container = document.getElementById('statsContainer');
+                if (!container) return;
+
+                container.innerHTML = `
+                    <div class="glass-card rounded-2xl p-3 sm:p-4">
+                        <div class="text-[11px] text-gray-400 mb-0.5">Всего в архиве</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white font-mono">${totalTitles}</div>
+                        <div class="text-[11px] text-purple-300 mt-0.5">В планах: ${plannedCount}</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4">
+                        <div class="text-[11px] text-gray-400 mb-0.5">Просмотрено</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono">${completedCount}</div>
+                        <div class="text-[11px] text-gray-400 mt-0.5">Смотрю сейчас: ${watchingCount}</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4">
+                        <div class="text-[11px] text-gray-400 mb-0.5">Серий / фильмов</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-cyan-300 font-mono">${totalEpisodes}</div>
+                        <div class="text-[11px] text-gray-400 mt-0.5">Суммарный счётчик</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4">
+                        <div class="text-[11px] text-gray-400 mb-0.5">Средняя оценка</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-amber-300 font-mono">★ ${avgRating}</div>
+                        <div class="text-[11px] text-gray-400 mt-0.5">Оценено: ${ratedItems.length}</div>
+                    </div>
+                `;
+            }
+
+            function getFilteredList() {
+                const searchInput = document.getElementById('searchInput');
+                const typeSelect = document.getElementById('typeFilter');
+                const sortSelect = document.getElementById('sortFilter');
+
+                const searchQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                const typeFilter = typeSelect ? typeSelect.value : 'all';
+                const sortBy = sortSelect ? sortSelect.value : 'added';
+
+                let list = animeList.filter(item => {
+                    const matchesStatus = currentFilter === 'all' || item.status === currentFilter;
+                    const matchesType = typeFilter === 'all' || item.type === typeFilter;
+                    const matchesSearch = !searchQuery ||
+                        item.title.toLowerCase().includes(searchQuery) ||
+                        (item.genre && item.genre.toLowerCase().includes(searchQuery)) ||
+                        (item.notes && item.notes.toLowerCase().includes(searchQuery));
+                    return matchesStatus && matchesType && matchesSearch;
+                });
+
+                if (sortBy === 'rating') {
+                    list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                } else if (sortBy === 'progress') {
+                    list = [...list].sort((a, b) => (b.watched / (b.total || 1)) - (a.watched / (a.total || 1)));
+                } else if (sortBy === 'title') {
+                    list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+                }
+
+                return list;
+            }
+
+            function renderAnimeList() {
+                const grid = document.getElementById('animeGrid');
+                const tableWrapper = document.getElementById('animeTableWrapper');
+                const tableBody = document.getElementById('animeTableBody');
+                const emptyState = document.getElementById('emptyState');
+                if (!grid || !tableWrapper || !tableBody || !emptyState) return;
+
+                const filtered = getFilteredList();
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    tableBody.innerHTML = '';
+                    grid.classList.add('hidden');
+                    tableWrapper.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+
+                    const emptyTitle = document.getElementById('emptyStateTitle');
+                    const emptySub = document.getElementById('emptyStateSubtitle');
+                    if (animeList.length === 0 && !currentUser) {
+                        if (emptyTitle) emptyTitle.textContent = 'Гостевой режим — список пуст';
+                        if (emptySub) emptySub.textContent = 'Войди в свой профиль (например, svyatoy) или начни собирать свою коллекцию свайпами во вкладке «Подбор».';
+                    } else if (animeList.length === 0) {
+                        if (emptyTitle) emptyTitle.textContent = 'В твоей коллекции пока 0 тайтлов';
+                        if (emptySub) emptySub.textContent = 'Открой вкладку «Подбор» и свайпай понравившиеся тайтлы вправо или найди их через поиск.';
+                    } else {
+                        if (emptyTitle) emptyTitle.textContent = 'Ничего не найдено';
+                        if (emptySub) emptySub.textContent = 'Попробуй изменить фильтр статуса, формат или поисковый запрос.';
+                    }
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+
+                if (currentViewMode === 'grid') {
+                    tableWrapper.classList.add('hidden');
+                    grid.classList.remove('hidden');
+
+                    grid.innerHTML = filtered.map(item => {
+                        const statusInfo = STATUS_MAP[item.status] || STATUS_MAP.planned;
+                        const percent = Math.min(100, Math.round((item.watched / Math.max(1, item.total)) * 100));
+                        const genres = item.genre ? item.genre.split(',').map(g => g.trim()).filter(Boolean) : [];
+
+                        let starsHtml = '';
+                        for (let i = 1; i <= 10; i++) {
+                            const filled = i <= item.rating;
+                            starsHtml += `<button type="button" data-action="rate-star" data-id="${escapeHTML(item.id)}" data-rating="${i}" aria-label="Оценка ${i}" class="p-0.5 text-sm leading-none transition active:scale-125 cursor-pointer ${filled ? 'text-amber-400' : 'text-gray-600 hover:text-amber-300/70'}">★</button>`;
+                        }
+
+                        const posterInner = item.posterUrl
+                            ? `<img src="${escapeHTML(item.posterUrl)}" alt="${escapeHTML(item.title)}" loading="lazy" class="poster-img w-full h-full object-cover">
+                               ${buildIllustratedFallbackHTML(item, true)}`
+                            : buildIllustratedFallbackHTML(item, false);
+
+                        return `
+                        <article class="glass-card rounded-2xl p-3 sm:p-4 flex gap-3 sm:gap-4 transition hover:border-purple-400/45">
+                            <div class="w-24 sm:w-28 shrink-0">
+                                <div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#08070E] border border-white/10 relative">
+                                    ${posterInner}
+                                    ${item.rating > 0 ? `<div class="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-black/80 text-amber-300 font-mono text-[10px] font-bold">★ ${item.rating}</div>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2 mb-1">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${statusInfo.badge}">${statusInfo.label}</span>
+                                            <span class="px-2 py-0.5 rounded-md text-[10px] bg-white/5 text-gray-300 border border-white/10">${escapeHTML(item.type)}</span>
+                                            ${item.year ? `<span class="text-[11px] font-mono text-gray-400">${item.year}</span>` : ''}
+                                        </div>
+
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            <button type="button" data-action="open-edit" data-id="${escapeHTML(item.id)}" aria-label="Редактировать" class="w-8 h-8 rounded-lg bg-white/5 active:bg-white/15 text-gray-300 flex items-center justify-center transition cursor-pointer">
+                                                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                                </svg>
+                                            </button>
+                                            <button type="button" data-action="ask-delete" data-id="${escapeHTML(item.id)}" aria-label="Удалить" class="w-8 h-8 rounded-lg bg-white/5 active:bg-red-500/20 text-gray-400 hover:text-red-400 flex items-center justify-center transition cursor-pointer">
+                                                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <h3 class="text-sm sm:text-base font-bold text-white leading-snug mb-1.5 line-clamp-2">${escapeHTML(item.title)}</h3>
+
+                                    ${genres.length ? `<div class="flex flex-wrap gap-1 mb-2">${genres.slice(0, 3).map(g => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-200 border border-purple-500/20">${escapeHTML(g)}</span>`).join('')}</div>` : ''}
+
+                                    ${item.notes ? `<p class="text-xs text-gray-300/90 bg-white/[0.03] rounded-lg px-2.5 py-1.5 border border-white/5 line-clamp-2 mb-2">${escapeHTML(item.notes)}</p>` : ''}
+                                </div>
+
+                                <div class="space-y-2 pt-1.5 border-t border-white/10">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <div class="flex items-center">${starsHtml}</div>
+                                        <button type="button" data-action="open-watch" data-id="${escapeHTML(item.id)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer ${item.watchUrl ? 'bg-purple-600/85 active:bg-purple-500 text-white' : 'bg-white/10 active:bg-white/20 text-purple-200'}">
+                                            <span class="pointer-events-none">${item.watchUrl ? '▶ Смотреть' : 'Где смотреть'}</span>
+                                        </button>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between text-xs mb-1">
+                                            <span class="text-gray-400">Прогресс (${percent}%)</span>
+                                            <div class="flex items-center gap-1.5">
+                                                <button type="button" data-action="ep-dec" data-id="${escapeHTML(item.id)}" class="w-8 h-8 rounded-lg bg-white/10 active:bg-purple-500/40 text-white font-bold flex items-center justify-center cursor-pointer">−</button>
+                                                <span class="font-mono font-bold text-white px-1">${item.watched} / ${item.total}</span>
+                                                <button type="button" data-action="ep-inc" data-id="${escapeHTML(item.id)}" class="w-8 h-8 rounded-lg bg-white/10 active:bg-purple-500/40 text-white font-bold flex items-center justify-center cursor-pointer">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r ${statusInfo.bar} transition-all duration-300" style="width: ${percent}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>`;
+                    }).join('');
+
+                    grid.querySelectorAll('.poster-img').forEach(img => {
+                        img.addEventListener('error', function () {
+                            this.style.display = 'none';
+                            if (this.nextElementSibling) {
+                                this.nextElementSibling.style.display = 'flex';
+                            }
+                        }, { once: true });
+                    });
+                } else {
+                    grid.classList.add('hidden');
+                    tableWrapper.classList.remove('hidden');
+
+                    tableBody.innerHTML = filtered.map(item => {
+                        const statusInfo = STATUS_MAP[item.status] || STATUS_MAP.planned;
+                        return `
+                        <tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-3 px-4">
+                                <div class="font-semibold text-white text-xs sm:text-sm">${escapeHTML(item.title)}</div>
+                                <div class="text-[11px] text-gray-400">${escapeHTML(item.type)}${item.year ? ` • ${item.year}` : ''}</div>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border whitespace-nowrap ${statusInfo.badge}">${statusInfo.label}</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" data-action="ep-dec" data-id="${escapeHTML(item.id)}" class="w-7 h-7 rounded bg-white/10 text-white font-bold cursor-pointer">−</button>
+                                    <span class="font-mono text-xs text-white whitespace-nowrap">${item.watched}/${item.total}</span>
+                                    <button type="button" data-action="ep-inc" data-id="${escapeHTML(item.id)}" class="w-7 h-7 rounded bg-white/10 text-white font-bold cursor-pointer">+</button>
+                                </div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs text-amber-300 whitespace-nowrap">
+                                ${item.rating > 0 ? `★ ${item.rating}/10` : '—'}
+                            </td>
+                            <td class="py-3 px-3">
+                                <button type="button" data-action="open-watch" data-id="${escapeHTML(item.id)}" class="px-2.5 py-1 rounded-lg bg-purple-600/30 text-purple-200 text-xs font-medium whitespace-nowrap cursor-pointer">
+                                    ${item.watchUrl ? '▶ Смотреть' : 'Выбрать'}
+                                </button>
+                            </td>
+                            <td class="py-3 px-4 text-right whitespace-nowrap">
+                                <button type="button" data-action="open-edit" data-id="${escapeHTML(item.id)}" class="px-2 py-1 text-gray-300 hover:text-white cursor-pointer">✎</button>
+                                <button type="button" data-action="ask-delete" data-id="${escapeHTML(item.id)}" class="px-2 py-1 text-gray-400 hover:text-red-400 cursor-pointer">🗑</button>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            function setViewMode(mode) {
+                currentViewMode = mode;
+                const gridBtn = document.getElementById('viewGridBtn');
+                const tableBtn = document.getElementById('viewTableBtn');
+                if (gridBtn && tableBtn) {
+                    if (mode === 'grid') {
+                        gridBtn.className = 'w-8 h-8 rounded-lg bg-purple-500/25 text-purple-200 flex items-center justify-center transition cursor-pointer';
+                        tableBtn.className = 'w-8 h-8 rounded-lg text-gray-400 hover:text-white flex items-center justify-center transition cursor-pointer';
+                    } else {
+                        tableBtn.className = 'w-8 h-8 rounded-lg bg-purple-500/25 text-purple-200 flex items-center justify-center transition cursor-pointer';
+                        gridBtn.className = 'w-8 h-8 rounded-lg text-gray-400 hover:text-white flex items-center justify-center transition cursor-pointer';
+                    }
+                }
+                renderAnimeList();
+            }
+
+            function updateFilterMenuIndicator() {
+                const sortEl = document.getElementById('sortFilter');
+                const typeEl = document.getElementById('typeFilter');
+                const sortVal = sortEl ? sortEl.value : 'added';
+                const typeVal = typeEl ? typeEl.value : 'all';
+                const isActive = sortVal !== 'added' || typeVal !== 'all';
+
+                const btn = document.getElementById('filterMenuBtn');
+                const dot = document.getElementById('filterActiveDot');
+                const resetWrap = document.getElementById('resetExtraFiltersWrap');
+
+                if (dot) dot.classList.toggle('hidden', !isActive);
+                if (resetWrap) resetWrap.classList.toggle('hidden', !isActive);
+                if (btn) {
+                    if (isActive) {
+                        btn.classList.add('border-purple-400/60', 'bg-purple-500/20', 'text-purple-200');
+                        btn.classList.remove('border-white/10', 'bg-[#0c0a14]', 'text-gray-300');
+                    } else {
+                        btn.classList.remove('border-purple-400/60', 'bg-purple-500/20', 'text-purple-200');
+                        btn.classList.add('border-white/10', 'bg-[#0c0a14]', 'text-gray-300');
+                    }
+                }
+            }
+
+            function toggleFilterMenu(forceState) {
+                const popover = document.getElementById('filterMenuPopover');
+                if (!popover) return;
+                const shouldOpen = typeof forceState === 'boolean' ? forceState : popover.classList.contains('hidden');
+                popover.classList.toggle('hidden', !shouldOpen);
+            }
+
+            function changeEpisode(id, delta) {
+                const item = animeList.find(a => a.id === id);
+                if (!item) return;
+                item.watched = Math.max(0, Math.min(item.total, item.watched + delta));
+                if (item.watched === item.total && item.status !== 'completed') {
+                    item.status = 'completed';
+                    showToast(`«${item.title}» завершено!`);
+                } else if (item.watched > 0 && item.watched < item.total && item.status === 'planned') {
+                    item.status = 'watching';
+                }
+                persist();
+                refreshUI();
+            }
+
+            function setQuickRating(id, rating) {
+                const item = animeList.find(a => a.id === id);
+                if (!item) return;
+                item.rating = item.rating === rating ? 0 : rating;
+                persist();
+                refreshUI();
+            }
+
+            // --- DISCOVER / SWIPE DECK ---
+            function getDiscoverDeck() {
+                const ownedTitles = new Set(animeList.map(a => normalizeKey(a.title)));
+                const dismissedSet = new Set(swipedDismissed.map(s => normalizeKey(s)));
+
+                const combined = [...BUILTIN_CATALOG, ...extraDiscoverItems];
+                const seenNorms = new Set();
+
+                return combined.filter(item => {
+                    const norm = normalizeKey(item.title);
+                    if (!norm || seenNorms.has(norm)) return false;
+                    seenNorms.add(norm);
+
+                    if (ownedTitles.has(norm)) return false;
+                    if (item.malQuery && ownedTitles.has(normalizeKey(item.malQuery))) return false;
+                    if (dismissedSet.has(norm) || dismissedSet.has(normalizeKey(item.id))) return false;
+
+                    if (discoverFilter === 'vibe') return Boolean(item.vibe);
+                    if (discoverFilter === 'movie') return item.type === 'Полнометражка';
+                    if (discoverFilter === 'series') return item.type === 'Сериал';
+                    return true;
+                });
+            }
+
+            function buildSwipeCardHTML(item, isNextCard) {
+                const genres = (Array.isArray(item.genre)
+                    ? item.genre
+                    : (item.genre ? String(item.genre).split(',').map(g => g.trim()).filter(Boolean) : [])
+                ).slice(0, 3);
+                const pitchText = item.pitch || item.notes || 'Отличный выбор для следующего просмотра.';
+
+                const posterLayer = item.posterUrl
+                    ? `<img src="${escapeHTML(item.posterUrl)}" alt="${escapeHTML(item.title)}" draggable="false" class="poster-img w-full h-full object-cover">
+                       ${buildIllustratedFallbackHTML(item, true)}`
+                    : buildIllustratedFallbackHTML(item, false);
+
+                return `
+                <div class="swipe-card ${isNextCard ? 'swipe-card-next' : 'swipe-card-active'}" data-swipe-id="${escapeHTML(item.id)}">
+                    ${!isNextCard ? `
+                    <div class="swipe-stamp swipe-stamp-like" id="stampLike">В ПЛАНЫ ★</div>
+                    <div class="swipe-stamp swipe-stamp-nope" id="stampNope">ПРОПУСТИТЬ ✕</div>
+                    ` : ''}
+
+                    <div class="relative flex-1 w-full min-h-0 bg-[#08070E] overflow-hidden">
+                        ${posterLayer}
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#12101F] via-[#12101F]/20 to-black/45 pointer-events-none"></div>
+
+                        <div class="absolute top-2.5 inset-x-2.5 z-20 flex items-center justify-between gap-1.5 pointer-events-none">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${item.score ? `
+                                <span class="px-2 py-0.5 rounded-lg bg-black/75 backdrop-blur-md border border-amber-400/45 text-[11px] font-mono font-extrabold text-amber-300">
+                                    ★ ${item.score}
+                                </span>` : ''}
+                                <span class="px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-gray-200">
+                                    ${escapeHTML(item.type || 'Сериал')}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-mono text-gray-300">
+                                    ${item.total} эп.${item.year ? ` • ${item.year}` : ''}
+                                </span>
+                            </div>
+                            ${item.vibe ? `
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/25 backdrop-blur-md border border-emerald-400/45 text-[10px] font-bold text-emerald-200 shrink-0">
+                                🌿 Твой вайб
+                            </span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="relative z-20 px-4 pb-3 pt-1.5 flex flex-col gap-1.5 bg-[#12101F] shrink-0">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white leading-tight line-clamp-1">
+                                ${escapeHTML(item.title)}
+                            </h3>
+                            ${item.altTitle ? `<div class="text-[11px] text-gray-400 truncate">${escapeHTML(item.altTitle)}</div>` : ''}
+                        </div>
+
+                        ${genres.length ? `
+                        <div class="flex flex-wrap gap-1">
+                            ${genres.map(g => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/25">${escapeHTML(g)}</span>`).join('')}
+                        </div>` : ''}
+
+                        <p class="text-xs text-gray-300 leading-snug line-clamp-2">
+                            ${escapeHTML(pitchText)}
+                        </p>
+                    </div>
+                </div>`;
+            }
+
+            function renderDiscoverDeck() {
+                const stage = document.getElementById('swipeStage');
+                const wrapper = document.getElementById('swipeStageWrapper');
+                const emptyEl = document.getElementById('discoverEmptyState');
+                const counterEl = document.getElementById('discoverDeckCounter');
+                const undoBtn = document.getElementById('swipeUndoBtn');
+
+                if (!stage || !wrapper || !emptyEl) return;
+
+                const deck = getDiscoverDeck();
+                if (counterEl) counterEl.textContent = String(deck.length);
+                if (undoBtn) undoBtn.disabled = swipeUndoStack.length === 0;
+
+                if (deck.length === 0) {
+                    stage.innerHTML = '';
+                    wrapper.classList.add('hidden');
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
+
+                emptyEl.classList.add('hidden');
+                wrapper.classList.remove('hidden');
+
+                const currentCard = deck[0];
+                const nextCard = deck[1] || null;
+
+                stage.innerHTML = `
+                    ${nextCard ? buildSwipeCardHTML(nextCard, true) : ''}
+                    ${buildSwipeCardHTML(currentCard, false)}
+                `;
+
+                stage.querySelectorAll('.poster-img').forEach(img => {
+                    img.addEventListener('error', function () {
+                        this.style.display = 'none';
+                        if (this.nextElementSibling) {
+                            this.nextElementSibling.style.display = 'flex';
+                        }
+                    }, { once: true });
+                });
+
+                const activeEl = stage.querySelector('.swipe-card-active');
+                if (activeEl) {
+                    attachSwipeGestures(activeEl, currentCard);
+                }
+            }
+
+            function attachSwipeGestures(cardEl, item) {
+                let startX = 0;
+                let startY = 0;
+                let currentX = 0;
+                let isDragging = false;
+                let isHorizontalLock = null;
+
+                const stampLike = cardEl.querySelector('#stampLike');
+                const stampNope = cardEl.querySelector('#stampNope');
+                const nextCardEl = document.querySelector('.swipe-card-next');
+
+                cardEl.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('button') || e.target.closest('[data-action]')) return;
+                    isDragging = true;
+                    isHorizontalLock = null;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    currentX = 0;
+                    cardEl.style.transition = 'none';
+                    try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
+                });
+
+                cardEl.addEventListener('pointermove', (e) => {
+                    if (!isDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+
+                    if (isHorizontalLock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+                        isHorizontalLock = Math.abs(dx) >= Math.abs(dy);
+                    }
+                    if (!isHorizontalLock) return;
+
+                    currentX = dx;
+                    const rotate = dx * 0.055;
+                    cardEl.style.transform = `translate3d(${dx}px, ${Math.abs(dx) * 0.07}px, 0) rotate(${rotate}deg)`;
+
+                    const progress = Math.min(1, Math.abs(dx) / 95);
+                    if (dx > 0) {
+                        if (stampLike) stampLike.style.opacity = String(progress);
+                        if (stampNope) stampNope.style.opacity = '0';
+                    } else {
+                        if (stampNope) stampNope.style.opacity = String(progress);
+                        if (stampLike) stampLike.style.opacity = '0';
+                    }
+
+                    if (nextCardEl) {
+                        const nextScale = 0.95 + (0.05 * progress);
+                        const nextY = 8 * (1 - progress);
+                        nextCardEl.style.transform = `scale(${nextScale}) translateY(${nextY}px)`;
+                        nextCardEl.style.opacity = String(0.58 + 0.42 * progress);
+                    }
+                });
+
+                const finishGesture = () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+
+                    if (currentX > 85) {
+                        completeSwipeAction('right', item, cardEl);
+                    } else if (currentX < -85) {
+                        completeSwipeAction('left', item, cardEl);
+                    } else {
+                        cardEl.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+                        cardEl.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+                        if (stampLike) stampLike.style.opacity = '0';
+                        if (stampNope) stampNope.style.opacity = '0';
+                        if (nextCardEl) {
+                            nextCardEl.style.transform = 'scale(0.95) translateY(8px)';
+                            nextCardEl.style.opacity = '0.58';
+                        }
+                    }
+                };
+
+                cardEl.addEventListener('pointerup', finishGesture);
+                cardEl.addEventListener('pointercancel', finishGesture);
+            }
+
+            function completeSwipeAction(direction, itemOverride, cardElOverride) {
+                const deck = getDiscoverDeck();
+                const item = itemOverride || deck[0];
+                if (!item) return;
+
+                const cardEl = cardElOverride || document.querySelector('.swipe-card-active');
+                const nextCardEl = document.querySelector('.swipe-card-next');
+
+                if (cardEl) {
+                    const stampLike = cardEl.querySelector('#stampLike');
+                    const stampNope = cardEl.querySelector('#stampNope');
+                    if (direction === 'right' && stampLike) stampLike.style.opacity = '1';
+                    if (direction === 'left' && stampNope) stampNope.style.opacity = '1';
+
+                    const flyX = direction === 'right' ? window.innerWidth + 220 : -(window.innerWidth + 220);
+                    const flyRot = direction === 'right' ? 22 : -22;
+                    cardEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                    cardEl.style.transform = `translate3d(${flyX}px, 36px, 0) rotate(${flyRot}deg)`;
+                    cardEl.style.opacity = '0';
+                }
+
+                if (nextCardEl) {
+                    nextCardEl.style.transform = 'scale(1) translateY(0px)';
+                    nextCardEl.style.opacity = '1';
+                }
+
+                setTimeout(() => {
+                    if (direction === 'right') {
+                        const exists = animeList.some(a => normalizeKey(a.title) === normalizeKey(item.title));
+                        const createdId = 'anime-' + Date.now();
+                        if (!exists) {
+                            animeList.unshift({
+                                id: createdId,
+                                malQuery: item.malQuery || '',
+                                title: item.title,
+                                type: item.type || 'Сериал',
+                                status: 'planned',
+                                watched: 0,
+                                total: item.total || 12,
+                                year: item.year || null,
+                                genre: item.genre || '',
+                                rating: 0,
+                                posterUrl: item.posterUrl || '',
+                                watchUrl: item.watchUrl || `https://www.crunchyroll.com/search?q=${encodeURIComponent(item.title)}`,
+                                notes: item.pitch || item.notes || ''
+                            });
+                            persist();
+                        }
+                        swipeUndoStack.push({ direction: 'right', item, createdId });
+                        showToast(`★ В планах: ${item.title}`);
+                    } else {
+                        const normTitle = normalizeKey(item.title);
+                        if (!swipedDismissed.includes(normTitle)) {
+                            swipedDismissed.push(normTitle);
+                            persistSwiped();
+                        }
+                        swipeUndoStack.push({ direction: 'left', item, normTitle });
+                        showToast(`Пропущено: ${item.title}`);
+                    }
+
+                    refreshUI();
+                }, 200);
+            }
+
+            function undoLastSwipe() {
+                const last = swipeUndoStack.pop();
+                if (!last) return;
+
+                if (last.direction === 'right') {
+                    animeList = animeList.filter(a => a.id !== last.createdId && normalizeKey(a.title) !== normalizeKey(last.item.title));
+                    persist();
+                } else {
+                    const targetNorm = last.normTitle || normalizeKey(last.item.title);
+                    swipedDismissed = swipedDismissed.filter(s => s !== targetNorm);
+                    persistSwiped();
+                }
+
+                refreshUI();
+                showToast(`↩ Возвращено: ${last.item.title}`);
+            }
+
+            function resetSwipedHistory() {
+                swipedDismissed = [];
+                swipeUndoStack = [];
+                persistSwiped();
+                refreshUI();
+                showToast('Пропущенные карточки возвращены');
+            }
+
+            async function loadMoreFromJikanTop() {
+                const btn = document.getElementById('loadMoreDiscoverBtn');
+                if (btn) btn.disabled = true;
+                showToast('Загружаем рекомендации из MAL...');
+
+                try {
+                    const res = await fetch(`https://api.jikan.moe/v4/top/anime?page=${jikanPage}&limit=15`);
+                    if (!res.ok) throw new Error('API unavailable');
+                    const data = await res.json();
+                    const items = Array.isArray(data && data.data) ? data.data : [];
+                    let added = 0;
+
+                    items.forEach(entry => {
+                        const title = entry.title_english || entry.title;
+                        if (!title) return;
+                        const genres = (entry.genres || []).map(g => GENRE_TRANSLATIONS[g.name] || g.name).join(', ');
+                        const isMovie = entry.type === 'Movie';
+                        extraDiscoverItems.push({
+                            id: 'mal-' + entry.mal_id,
+                            malQuery: entry.title,
+                            title: title,
+                            altTitle: entry.title !== title ? entry.title : '',
+                            type: isMovie ? 'Полнометражка' : (entry.type === 'TV' ? 'Сериал' : 'OVA / Спешл'),
+                            total: entry.episodes || (isMovie ? 1 : 12),
+                            year: entry.year || null,
+                            genre: genres,
+                            score: entry.score || null,
+                            vibe: genres.includes('Фэнтези') || genres.includes('Драма'),
+                            youtubeId: (entry.trailer && entry.trailer.youtube_id) ? entry.trailer.youtube_id : '',
+                            posterUrl: (entry.images && entry.images.jpg && (entry.images.jpg.large_image_url || entry.images.jpg.image_url)) || '',
+                            watchUrl: `https://www.crunchyroll.com/search?q=${encodeURIComponent(title)}`,
+                            pitch: entry.synopsis ? entry.synopsis.slice(0, 180) + '...' : 'Популярный тайтл из рейтинга MyAnimeList.'
+                        });
+                        added++;
+                    });
+
+                    jikanPage++;
+                    refreshUI();
+                    showToast(added > 0 ? `Добавлено рекомендаций: ${added}` : 'Новых тайтлов не найдено');
+                } catch (e) {
+                    showToast('Используем встроенную базу рекомендаций');
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            }
+
+            // --- TRAILER MODAL ---
+            function openTrailerForItem(item) {
+                activeTrailerItem = item;
+                document.getElementById('trailerModalTitle').textContent = item.title;
+                document.getElementById('trailerModalMeta').textContent = `${item.type || 'Сериал'} • ${item.total} эп.${item.year ? ` • ${item.year}` : ''}`;
+                document.getElementById('trailerModalDesc').textContent = item.pitch || item.notes || '';
+
+                const ytSearchUrl = item.youtubeId
+                    ? `https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}`
+                    : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' trailer')}`;
+                document.getElementById('trailerYoutubeFallbackLink').href = ytSearchUrl;
+
+                const iframe = document.getElementById('trailerIframe');
+                if (iframe) {
+                    if (item.youtubeId) {
+                        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}?autoplay=1&rel=0`;
+                    } else {
+                        iframe.src = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(item.title + ' anime trailer')}`;
+                    }
+                }
+
+                showModal('trailerModal');
+            }
+
+            function closeTrailerModal() {
+                const iframe = document.getElementById('trailerIframe');
+                if (iframe) iframe.src = '';
+                activeTrailerItem = null;
+                hideModal('trailerModal');
+            }
+
+            // --- SEARCH & ADD/EDIT MODALS ---
+            function renderCatalogResults(query) {
+                const listEl = document.getElementById('catalogResultsList');
+                const statusEl = document.getElementById('catalogStatusText');
+                if (!listEl) return;
+
+                const q = String(query || '').trim().toLowerCase();
+                const filteredBuiltin = BUILTIN_CATALOG.filter(item =>
+                    !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    (item.altTitle && item.altTitle.toLowerCase().includes(q)) ||
+                    (item.genre && item.genre.toLowerCase().includes(q))
+                );
+
+                const combined = [...filteredBuiltin, ...liveApiResults];
+                const seen = new Set();
+                const uniqueSlice = combined.filter(item => {
+                    const k = normalizeKey(item.title);
+                    if (seen.has(k)) return false;
+                    seen.add(k);
+                    return true;
+                }).slice(0, 25);
+
+                window.__currentSearchSlice = uniqueSlice;
+
+                if (statusEl) {
+                    statusEl.textContent = q
+                        ? `Найдено вариантов: ${uniqueSlice.length}`
+                        : 'Популярные и рекомендованные тайтлы';
+                }
+
+                if (uniqueSlice.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-6 space-y-3">
+                            <p class="text-xs sm:text-sm text-gray-400">Ничего не найдено по запросу «${escapeHTML(query)}».</p>
+                            <button type="button" data-action="create-from-query" class="touch-target neon-btn px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+                                + Создать «${escapeHTML(query)}» вручную
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const ownedSet = new Set(animeList.map(a => normalizeKey(a.title)));
+
+                listEl.innerHTML = uniqueSlice.map((item, idx) => {
+                    const isOwned = ownedSet.has(normalizeKey(item.title));
+                    return `
+                    <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-3">
+                        <div class="w-12 h-16 rounded-lg overflow-hidden bg-[#08070E] shrink-0 border border-white/10">
+                            ${item.posterUrl
+                                ? `<img src="${escapeHTML(item.posterUrl)}" alt="" class="w-full h-full object-cover">`
+                                : buildIllustratedFallbackHTML(item, false)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(item.title)}</div>
+                            <div class="text-[11px] text-gray-400 truncate">${escapeHTML(item.type || 'Сериал')} • ${item.total || 12} эп.${item.year ? ` • ${item.year}` : ''}</div>
+                            ${item.genre ? `<div class="text-[10px] text-purple-300 truncate mt-0.5">${escapeHTML(item.genre)}</div>` : ''}
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                            ${isOwned
+                                ? `<span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-semibold text-emerald-300 text-center">✓ В списке</span>`
+                                : `<button type="button" data-action="quick-add-catalog" data-catalog-idx="${idx}" class="px-2.5 py-1.5 rounded-lg neon-btn text-[11px] font-semibold text-white cursor-pointer">+ В планы</button>`
+                            }
+                            <button type="button" data-action="prefill-from-catalog" data-catalog-idx="${idx}" class="px-2.5 py-1.5 rounded-lg bg-white/10 active:bg-white/20 text-[11px] font-medium text-gray-200 cursor-pointer">
+                                Настроить
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            async function fetchLiveJikanResults(query) {
+                const badge = document.getElementById('liveApiBadge');
+                if (badge) badge.textContent = 'Поиск MAL...';
+                try {
+                    const res = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=10`);
+                    if (!res.ok) throw new Error('API error');
+                    const data = await res.json();
+                    const items = Array.isArray(data && data.data) ? data.data : [];
+                    liveApiResults = items.map(entry => {
+                        const title = entry.title_english || entry.title;
+                        const genres = (entry.genres || []).map(g => GENRE_TRANSLATIONS[g.name] || g.name).join(', ');
+                        const isMovie = entry.type === 'Movie';
+                        return {
+                            id: 'mal-search-' + entry.mal_id,
+                            malQuery: entry.title,
+                            title: title,
+                            altTitle: entry.title !== title ? entry.title : '',
+                            type: isMovie ? 'Полнометражка' : (entry.type === 'TV' ? 'Сериал' : 'OVA / Спешл'),
+                            total: entry.episodes || (isMovie ? 1 : 12),
+                            year: entry.year || null,
+                            genre: genres,
+                            posterUrl: (entry.images && entry.images.jpg && (entry.images.jpg.large_image_url || entry.images.jpg.image_url)) || '',
+                            watchUrl: `https://www.crunchyroll.com/search?q=${encodeURIComponent(title)}`,
+                            notes: ''
+                        };
+                    });
+                    if (badge) badge.textContent = `MAL: +${liveApiResults.length}`;
+                    renderCatalogResults(query);
+                } catch (e) {
+                    if (badge) badge.textContent = 'Локальная база';
+                }
+            }
+
+            function openSearchModal() {
+                liveApiResults = [];
+                const input = document.getElementById('catalogSearchInput');
+                if (input) input.value = '';
+                const badge = document.getElementById('liveApiBadge');
+                if (badge) badge.textContent = '';
+                renderCatalogResults('');
+                showModal('searchModal');
+            }
+
+            function renderStarPicker(selectedRating) {
+                const container = document.getElementById('modalStarPicker');
+                const ratingInput = document.getElementById('ratingInput');
+                if (!container || !ratingInput) return;
+                ratingInput.value = selectedRating;
+                let html = `<button type="button" data-action="pick-modal-star" data-rating="0" class="px-2.5 py-1.5 rounded-lg text-xs border cursor-pointer ${selectedRating === 0 ? 'border-purple-500 bg-purple-500/20 text-white' : 'border-white/10 text-gray-400'}">Без оценки</button>`;
+                for (let i = 1; i <= 10; i++) {
+                    const active = i <= selectedRating;
+                    html += `<button type="button" data-action="pick-modal-star" data-rating="${i}" class="w-8 h-8 rounded-lg text-xs font-mono font-bold border transition cursor-pointer ${active ? 'border-amber-400/50 bg-amber-400/20 text-amber-300' : 'border-white/10 bg-white/5 text-gray-400'}">${i}</button>`;
+                }
+                container.innerHTML = html;
+            }
+
+            function updateModalPosterPreview() {
+                const urlEl = document.getElementById('posterInput');
+                const titleEl = document.getElementById('titleInput');
+                const img = document.getElementById('modalPosterPreview');
+                const fallback = document.getElementById('modalPosterFallback');
+                if (!urlEl || !titleEl || !img || !fallback) return;
+
+                const url = urlEl.value.trim();
+                const title = titleEl.value.trim();
+
+                fallback.innerHTML = buildIllustratedFallbackHTML({ title }, false);
+                if (url) {
+                    img.src = url;
+                    img.classList.remove('hidden');
+                    fallback.classList.add('hidden');
+                    img.onerror = () => {
+                        img.classList.add('hidden');
+                        fallback.classList.remove('hidden');
+                    };
+                } else {
+                    img.classList.add('hidden');
+                    fallback.classList.remove('hidden');
+                }
+            }
+
+            function openAddEditModal(existingItem, prefillItem) {
+                const src = existingItem || prefillItem || {};
+                document.getElementById('addEditModalTitle').textContent = existingItem ? 'Редактировать тайтл' : 'Добавить тайтл';
+                document.getElementById('editId').value = existingItem ? existingItem.id : '';
+                document.getElementById('titleInput').value = src.title || '';
+                document.getElementById('typeInput').value = src.type || 'Сериал';
+                document.getElementById('statusInput').value = src.status || 'planned';
+                document.getElementById('watchedInput').value = src.watched ?? 0;
+                document.getElementById('totalInput').value = src.total || 12;
+                document.getElementById('yearInput').value = src.year || 2024;
+                document.getElementById('posterInput').value = src.posterUrl || '';
+                document.getElementById('watchUrlInput').value = src.watchUrl || '';
+                document.getElementById('genreInput').value = src.genre || '';
+                document.getElementById('notesInput').value = src.notes || '';
+                renderStarPicker(src.rating || 0);
+                updateModalPosterPreview();
+                showModal('addEditModal');
+            }
+
+            function openWatchModal(itemId) {
+                const item = animeList.find(a => a.id === itemId);
+                if (!item) return;
+                activeWatchItemId = item.id;
+                document.getElementById('watchModalTitle').textContent = item.title;
+                document.getElementById('watchCustomUrlInput').value = item.watchUrl || '';
+
+                const q = encodeURIComponent(item.title);
+                const links = [
+                    item.watchUrl ? { label: '▶ Открыть сохранённую ссылку', url: item.watchUrl, primary: true } : null,
+                    { label: 'Crunchyroll', url: `https://www.crunchyroll.com/search?q=${q}` },
+                    { label: 'Кинопоиск', url: `https://www.kinopoisk.ru/index.php?kp_query=${q}` },
+                    { label: 'YouTube (трейлеры / обзоры)', url: `https://www.youtube.com/results?search_query=${q}` }
+                ].filter(Boolean);
+
+                document.getElementById('watchPlatformLinks').innerHTML = links.map(l => `
+                    <a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer" class="touch-target w-full px-4 py-2.5 rounded-xl flex items-center justify-between text-xs sm:text-sm font-semibold transition ${l.primary ? 'neon-btn text-white' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200'}">
+                        <span>${escapeHTML(l.label)}</span>
+                        <span>↗</span>
+                    </a>
+                `).join('');
+
+                showModal('watchModal');
+            }
+
+            // --- AUTH & MULTI-USER PROFILES ---
+            function getUserInitials(user) {
+                if (!user) return 'AV';
+                const source = (user.displayName || user.username || user.email || 'AV').trim();
+                const parts = source.split(/[\s@._-]+/).filter(Boolean);
+                if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+                return source.slice(0, 2).toUpperCase();
+            }
+
+            function showAuthError(msg) {
+                const box = document.getElementById('authErrorBox');
+                if (!box) return;
+                if (!msg) {
+                    box.classList.add('hidden');
+                    box.textContent = '';
+                } else {
+                    box.textContent = msg;
