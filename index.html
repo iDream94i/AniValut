@@ -4,121 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AniVault — Трекер Аниме</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        /* ОСНОВНЫЕ СТИЛИ */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #121212;
-            color: white;
-        }
-
-        /* НАВИГАЦИЯ */
-        header {
-            background-color: #1a1a1a;
-            border-bottom: 2px solid #333;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .logo a {
-            font-size: 24px;
-            font-weight: bold;
-            color: #6e45e2;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-links a {
-            color: #bbb;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: #6e45e2;
-        }
-
-        /* ПОИСК (Замена лупы) */
+        /* ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ФУНКЦИОНАЛА (чтобы не менять основной style.css) */
         .search-container {
             position: relative;
-            display: flex;
-            align-items: center;
         }
 
-        .search-box {
-            display: flex;
-            background: #2a2a2a;
-            border-radius: 20px;
-            padding: 5px 15px;
-            border: 1px solid #444;
-            transition: all 0.3s ease;
-        }
-
-        .search-box:focus-within {
-            border-color: #6e45e2;
-            box-shadow: 0 0 8px rgba(110, 69, 226, 0.4);
-        }
-
-        .search-box input {
-            background: transparent;
-            border: none;
-            color: white;
-            padding: 8px;
-            outline: none;
-            width: 220px;
-            font-size: 14px;
-        }
-
-        .search-box button {
-            background: transparent;
-            border: none;
-            color: #bbb;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            transition: color 0.2s;
-        }
-
-        .search-box button:hover {
-            color: #6e45e2;
-        }
-
-        /* Выпадающий список результатов */
         .search-dropdown {
             position: absolute;
-            top: 120%;
+            top: 110%;
             right: 0;
-            width: 380px;
-            max-height: 450px;
+            width: 350px;
+            max-height: 400px;
             overflow-y: auto;
-            background: #1f1f1f;
-            border: 1px solid #444;
+            background: #1a1a1a;
+            border: 1px solid #6e45e2;
             border-radius: 12px;
-            z-index: 1001;
+            z-index: 1000;
             display: none;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
         .search-dropdown.active {
@@ -128,93 +33,71 @@
         .dropdown-item {
             display: flex;
             align-items: center;
-            padding: 12px;
-            gap: 15px;
+            padding: 10px;
+            gap: 12px;
             border-bottom: 1px solid #333;
             cursor: pointer;
             transition: background 0.2s;
         }
 
         .dropdown-item:hover {
-            background: #2a2a2a;
+            background: #252525;
         }
 
         .dropdown-item img {
-            width: 45px;
-            height: 65px;
+            width: 40px;
+            height: 60px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 4px;
         }
 
         .dropdown-item span {
             color: #eee;
             font-size: 14px;
             flex-grow: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .add-small-btn {
             background: #6e45e2;
             color: white;
             border: none;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 5px;
             cursor: pointer;
-            transition: background 0.2s;
+            font-size: 12px;
         }
 
-        .add-small-btn:hover {
-            background: #5a36c7;
-        }
-
-        /* ГЛАВНЫЙ КОНТЕНТ */
-        .main-content {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 300;
-            color: #ddd;
-        }
-
-        /* СЕТКА АНИМЕ */
-        .anime-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 25px;
-        }
-
-        .anime-card {
-            background: #1e1e1e;
+        /* Стили для динамических карточек в архиве */
+        .anime-card-dynamic {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
             border-radius: 15px;
             padding: 15px;
             text-align: center;
-            border: 1px solid #333;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
         }
 
-        .anime-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        .anime-card-dynamic:hover {
+            transform: translateY(-5px);
             border-color: #6e45e2;
         }
 
-        .anime-card img {
+        .anime-card-dynamic img {
             width: 100%;
-            height: 280px;
+            height: 250px;
             object-fit: cover;
             border-radius: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
-        .anime-card h4 {
+        .anime-card-dynamic h4 {
+            color: white;
+            font-size: 15px;
             margin: 10px 0;
-            font-size: 16px;
-            color: #fff;
             height: 40px;
             overflow: hidden;
         }
@@ -223,33 +106,24 @@
             background: #ff4d4d;
             color: white;
             border: none;
-            padding: 8px 15px;
-            border-radius: 6px;
+            padding: 5px 10px;
+            border-radius: 5px;
             cursor: pointer;
-            transition: background 0.2s;
-            font-weight: bold;
-        }
-
-        .remove-btn:hover {
-            background: #cc0000;
+            font-size: 12px;
         }
     </style>
 </head>
 <body>
-
     <header>
         <nav class="navbar">
             <div class="logo">
-                <a href="#">AniVault</a>
+                <a href="#">ANIVAULT</a>
             </div>
-            
             <ul class="nav-links">
                 <li><a href="#">Главная</a></li>
                 <li><a href="#">Каталог</a></li>
                 <li><a href="#">Избранное</a></li>
             </ul>
-
-            <!-- ФУНКЦИОНАЛЬНЫЙ ПОИСК -->
             <div class="search-container">
                 <div class="search-box">
                     <input type="text" id="animeSearchInput" placeholder="Поиск аниме...">
@@ -263,9 +137,14 @@
     </header>
 
     <main class="main-content">
-        <h2>Мой архив просмотренного</h2>
+        <section class="hero">
+            <h1>Мой Архив Аниме</h1>
+            <p>Отслеживай просмотренное и находи новое</p>
+        </section>
+
+        <!-- Сетка с аниме (теперь динамическая) -->
         <div id="myAnimeList" class="anime-grid">
-            <!-- Сюда будут добавляться карточки -->
+            <!-- Карточки будут добавляться через JS -->
         </div>
     </main>
 
@@ -275,10 +154,8 @@
         const searchResults = document.getElementById('searchResults');
         const myListContainer = document.getElementById('myAnimeList');
 
-        // 1. Загружаем данные из локального хранилища при открытии
         document.addEventListener('DOMContentLoaded', displayMyList);
 
-        // 2. Функция поиска через Jikan API
         async function searchAnime() {
             const query = searchInput.value;
             if (!query) {
@@ -291,11 +168,10 @@
                 const data = await response.json();
                 renderDropdown(data.data);
             } catch (error) {
-                console.error('Ошибка при поиске:', error);
+                console.error('Ошибка поиска:', error);
             }
         }
 
-        // 3. Отрисовка выпадающего списка
         function renderDropdown(animeList) {
             searchResults.innerHTML = '';
             searchResults.classList.add('active');
@@ -317,36 +193,31 @@
             });
         }
 
-        // 4. Добавление аниме в localStorage
         function addToMyList(id, title, image) {
             let myAnime = JSON.parse(localStorage.getItem('myAnime')) || [];
-            
             if (myAnime.some(a => a.id === id)) {
-                alert('Это аниме уже есть в вашем архиве!');
+                alert('Это аниме уже в архиве!');
                 return;
             }
-
             myAnime.push({ id, title, image });
             localStorage.setItem('myAnime', JSON.stringify(myAnime));
-            
             displayMyList();
             searchResults.classList.remove('active');
             searchInput.value = '';
         }
 
-        // 5. Отображение списка на странице
         function displayMyList() {
             const myAnime = JSON.parse(localStorage.getItem('myAnime')) || [];
             myListContainer.innerHTML = '';
             
             if (myAnime.length === 0) {
-                myListContainer.innerHTML = '<p style="text-align:center; width:100%; color:#666;">Ваш список пока пуст. Найдите аниме через поиск!</p>';
+                myListContainer.innerHTML = '<p style="text-align:center; width:100%; color:#888; grid-column: 1/-1;">Ваш архив пуст. Используйте поиск в шапке, чтобы добавить аниме!</p>';
                 return;
             }
 
             myAnime.forEach(anime => {
                 const card = document.createElement('div');
-                card.className = 'anime-card';
+                card.className = 'anime-card-dynamic';
                 card.innerHTML = `
                     <img src="${anime.image}" alt="${anime.title}">
                     <h4>${anime.title}</h4>
@@ -356,7 +227,6 @@
             });
         }
 
-        // 6. Удаление из списка
         function removeFromList(id) {
             let myAnime = JSON.parse(localStorage.getItem('myAnime')) || [];
             myAnime = myAnime.filter(a => a.id !== id);
@@ -364,13 +234,11 @@
             displayMyList();
         }
 
-        // События
         searchButton.addEventListener('click', searchAnime);
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') searchAnime();
         });
 
-        // Закрытие поиска при клике вне области поиска
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.search-container')) {
                 searchResults.classList.remove('active');
